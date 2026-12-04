@@ -55,6 +55,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'Send a prompt to see the response here.',
     'panel.status.ready': 'Ready',
     'panel.tokens': 'Tokens: {count}',
+    'panel.copy': 'Copy',
+    'panel.copied': 'Copied!',
+    'panel.copyFailed': 'Copy failed',
+    'panel.expand': 'Expand',
+    'panel.collapse': 'Collapse',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -137,6 +142,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'プロンプトを送信すると、ここに応答が表示されます。',
     'panel.status.ready': '準備完了',
     'panel.tokens': 'トークン: {count}',
+    'panel.copy': 'コピー',
+    'panel.copied': 'コピーしました',
+    'panel.copyFailed': 'コピーに失敗しました',
+    'panel.expand': '拡大',
+    'panel.collapse': '元に戻す',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -219,6 +229,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'Envoyez un prompt pour voir la réponse ici.',
     'panel.status.ready': 'Prêt',
     'panel.tokens': 'Tokens : {count}',
+    'panel.copy': 'Copier',
+    'panel.copied': 'Copié !',
+    'panel.copyFailed': 'Échec de la copie',
+    'panel.expand': 'Agrandir',
+    'panel.collapse': 'Réduire',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -301,6 +316,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'Invia un prompt per vedere la risposta qui.',
     'panel.status.ready': 'Pronto',
     'panel.tokens': 'Token: {count}',
+    'panel.copy': 'Copia',
+    'panel.copied': 'Copiato!',
+    'panel.copyFailed': 'Copia non riuscita',
+    'panel.expand': 'Espandi',
+    'panel.collapse': 'Riduci',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -383,6 +403,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'Senden Sie einen Prompt, um die Antwort hier zu sehen.',
     'panel.status.ready': 'Bereit',
     'panel.tokens': 'Token: {count}',
+    'panel.copy': 'Kopieren',
+    'panel.copied': 'Kopiert!',
+    'panel.copyFailed': 'Kopieren fehlgeschlagen',
+    'panel.expand': 'Vergrößern',
+    'panel.collapse': 'Verkleinern',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -465,6 +490,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'Отправьте промпт, чтобы увидеть ответ здесь.',
     'panel.status.ready': 'Готов',
     'panel.tokens': 'Токены: {count}',
+    'panel.copy': 'Копировать',
+    'panel.copied': 'Скопировано!',
+    'panel.copyFailed': 'Не удалось скопировать',
+    'panel.expand': 'Развернуть',
+    'panel.collapse': 'Свернуть',
 
     // Status Bar
     'statusbar.version': 'ai2ia v0.1.0',
@@ -547,6 +577,11 @@ const TRANSLATIONS = {
     'panel.placeholder': 'أرسل برومبت لرؤية الاستجابة هنا.',
     'panel.status.ready': 'جاهز',
     'panel.tokens': 'الرموز: {count}',
+    'panel.copy': 'نسخ',
+    'panel.copied': 'تم النسخ!',
+    'panel.copyFailed': 'فشل النسخ',
+    'panel.expand': 'توسيع',
+    'panel.collapse': 'تصغير',
 
     // Status Bar
     'statusbar.version': 'ai2ia الإصدار 0.1.0',

@@ -70,6 +70,7 @@ class AiSendManager {
         const statusDot = panel.element.querySelector('.status-dot');
         const statusText = panel.element.querySelector('.panel-status span');
 
+        panel.element.responseText = '';
         content.innerHTML = '<p class="panel-loading">Waiting for response...</p>';
         statusDot.className = 'status-dot loading';
         statusText.textContent = 'Sending...';
@@ -83,6 +84,11 @@ class AiSendManager {
         const content = panel.element.querySelector('.panel-content');
         const statusDot = panel.element.querySelector('.status-dot');
         const statusText = panel.element.querySelector('.panel-status span');
+
+        // Keep the raw text so the Copy button copies exactly what the AI returned
+        panel.element.responseText = response.success
+            ? (response.content || '')
+            : (response.error || 'Unknown error');
 
         if (response.success) {
             // Render response text (basic markdown-like formatting)

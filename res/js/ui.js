@@ -289,3 +289,109 @@ document.getElementById('btnSendGenerated').addEventListener('click', async () =
   const target = document.getElementById('outputTarget').value;
   await window.aiSendManager.sendPrompt(prompt, target, false);
 });
+
+// ============================================
+// Panel Action Buttons (Copy / Expand)
+// ============================================
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      console.warn('navigator.clipboard.writeText failed, falling back:', err);
+    }
+  }
+  // Fallback for webviews where the async Clipboard API is unavailable
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (err) {
+    console.error('execCommand copy failed:', err);
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function getPanelText(panel) {
+  if (typeof panel.responseText === 'string' && panel.responseText) {
+    return panel.responseText;
+  }
+  // Nothing received yet (placeholder / loading) -> nothing to copy
+  const content = panel.querySelector('.panel-content');
+  if (!content || content.querySelector('.panel-placeholder, .panel-loading')) return '';
+  return content.innerText.trim();
+}
+
+function flashButton(btn, symbol, title) {
+  const originalHtml = btn.dataset.originalHtml || btn.innerHTML;
+  btn.dataset.originalHtml = originalHtml;
+  btn.innerHTML = symbol;
+  btn.title = title;
+  clearTimeout(btn._flashTimer);
+  btn._flashTimer = setTimeout(() => {
+    btn.innerHTML = originalHtml;
+    btn.title = t('panel.copy');
+  }, 1500);
+}
+
+async function handlePanelCopy(panel, btn) {
+  const text = getPanelText(panel);
+  if (!text) return;
+  const ok = await copyTextToClipboard(text);
+  flashButton(btn, ok ? '&#10003;' : '&#10007;', t(ok ? 'panel.copied' : 'panel.copyFailed'));
+}
+
+function setPanelExpanded(panel, expanded) {
+  panel.classList.toggle('expanded', expanded);
+  document.body.classList.toggle('panel-expanded', expanded);
+  // Avoid starting a drag while the panel is shown full-size
+  panel.setAttribute('draggable', expanded ? 'false' : 'true');
+  const btn = panel.querySelector('.panel-action-btn[data-action="expand"]');
+  if (btn) {
+    const key = expanded ? 'panel.collapse' : 'panel.expand';
+    btn.setAttribute('data-i18n-title', key);
+    btn.title = t(key);
+    btn.innerHTML = expanded ? '&#10005;' : '&#9634;';
+  }
+}
+
+function collapseExpandedPanel() {
+  const expanded = document.querySelector('.output-panel.expanded');
+  if (expanded) setPanelExpanded(expanded, false);
+}
+
+function handlePanelExpand(panel) {
+  const willExpand = !panel.classList.contains('expanded');
+  collapseExpandedPanel();
+  if (willExpand) setPanelExpanded(panel, true);
+}
+
+document.querySelectorAll('.output-panel .panel-action-btn').forEach(btn => {
+  // Keep the button from initiating a panel drag
+  btn.addEventListener('mousedown', (e) => e.stopPropagation());
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const panel = btn.closest('.output-panel');
+    if (!panel) return;
+    const action = btn.dataset.action;
+    if (action === 'copy') {
+      handlePanelCopy(panel, btn);
+    } else if (action === 'expand') {
+      handlePanelExpand(panel);
+    }
+  });
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') collapseExpandedPanel();
+});
