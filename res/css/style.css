@@ -987,3 +987,22 @@ body {
   text-align: center;
 }
 
+
+/* Expanded (full-window) output panel */
+.output-panel.expanded {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+body.panel-expanded::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 899;
+}
