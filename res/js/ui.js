@@ -186,10 +186,10 @@ layoutSelect.addEventListener('change', (e) => {
 // Panel Provider Switching
 // ============================================
 const PROVIDER_MAP = {
-  'OpenAI':    { id: 'openai',    icon: 'O', model: 'gpt-4o' },
-  'Anthropic': { id: 'anthropic', icon: 'A', model: 'claude-sonnet-4-6' },
-  'Google':    { id: 'google',    icon: 'G', model: 'gemini-2.5-flash' },
-  'xAI':       { id: 'xai',      icon: 'X', model: 'grok-3' },
+  'OpenAI':    { id: 'openai',    icon: 'O', model: 'gpt-6.2-sol' },
+  'Anthropic': { id: 'anthropic', icon: 'A', model: 'claude-sonnet-5-5' },
+  'Google':    { id: 'google',    icon: 'G', model: 'gemini-3.8-flash' },
+  'xAI':       { id: 'xai',      icon: 'X', model: 'grok-4.7' },
 };
 
 document.querySelectorAll('.panel-select').forEach(select => {

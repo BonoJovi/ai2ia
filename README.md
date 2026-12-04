@@ -101,10 +101,10 @@ I'm BonoJovi (Yoshihiro NAKAHARA), the project initiator.
 
 | Provider | Models |
 |----------|--------|
-| OpenAI | GPT-4o, GPT-4o-mini, GPT-4-turbo |
-| Anthropic | Claude Sonnet 4, Claude Opus 4, Claude Haiku 4.5 |
-| Google AI | Gemini 2.5 Flash, Gemini 2.5 Pro |
-| xAI | Grok-3, Grok-3-mini |
+| OpenAI | GPT-6.2 Sol, GPT-6.2 Astra, GPT-6 Luna |
+| Anthropic | Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2, Claude Haiku 5.5 |
+| Google AI | Gemini 3.8 Flash, Gemini 4 Argon, Gemini 3.5 Flash-Lite |
+| xAI | Grok 4.7, Grok 4.3 |
 
 ## Prerequisites
 

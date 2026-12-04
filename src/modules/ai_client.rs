@@ -26,10 +26,10 @@ impl AiProviderType {
 
     pub fn default_model(&self) -> &str {
         match self {
-            AiProviderType::OpenAI => "gpt-4o",
-            AiProviderType::Anthropic => "claude-sonnet-4-20250514",
-            AiProviderType::Google => "gemini-2.5-flash",
-            AiProviderType::XAI => "grok-3",
+            AiProviderType::OpenAI => "gpt-6.2-sol",
+            AiProviderType::Anthropic => "claude-sonnet-5-5",
+            AiProviderType::Google => "gemini-3.8-flash",
+            AiProviderType::XAI => "grok-4.7",
         }
     }
 }
@@ -87,6 +87,16 @@ struct OpenAiRequest {
     max_tokens: Option<u32>,
 }
 
+/// OpenAI reasoning models (GPT-5 and later) reject `max_tokens` on
+/// Chat Completions and require `max_completion_tokens` instead.
+#[derive(Debug, Serialize)]
+struct OpenAiChatRequest {
+    model: String,
+    messages: Vec<OpenAiMessage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    max_completion_tokens: Option<u32>,
+}
+
 #[derive(Debug, Serialize)]
 struct OpenAiMessage {
     role: String,
@@ -116,13 +126,13 @@ pub async fn send_to_openai(
 ) -> AiResponse {
     let client = reqwest::Client::new();
 
-    let request = OpenAiRequest {
+    let request = OpenAiChatRequest {
         model: model.to_string(),
         messages: vec![OpenAiMessage {
             role: "user".to_string(),
             content: prompt.to_string(),
         }],
-        max_tokens,
+        max_completion_tokens: max_tokens,
     };
 
     match client

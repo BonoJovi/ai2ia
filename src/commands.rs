@@ -143,26 +143,26 @@ pub fn get_ai_providers() -> Vec<serde_json::Value> {
         serde_json::json!({
             "id": "openai",
             "name": "OpenAI",
-            "models": ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo"],
-            "defaultModel": "gpt-4o"
+            "models": ["gpt-6.2-sol", "gpt-6.2-astra", "gpt-6-luna"],
+            "defaultModel": "gpt-6.2-sol"
         }),
         serde_json::json!({
             "id": "anthropic",
             "name": "Anthropic",
-            "models": ["claude-sonnet-4-20250514", "claude-opus-4-20250514", "claude-haiku-4-5-20251001"],
-            "defaultModel": "claude-sonnet-4-20250514"
+            "models": ["claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2", "claude-haiku-5-5"],
+            "defaultModel": "claude-sonnet-5-5"
         }),
         serde_json::json!({
             "id": "google",
             "name": "Google AI",
-            "models": ["gemini-2.5-flash", "gemini-2.5-pro"],
-            "defaultModel": "gemini-2.5-flash"
+            "models": ["gemini-3.8-flash", "gemini-4-argon", "gemini-3.5-flash-lite"],
+            "defaultModel": "gemini-3.8-flash"
         }),
         serde_json::json!({
             "id": "xai",
             "name": "xAI",
-            "models": ["grok-3", "grok-3-mini"],
-            "defaultModel": "grok-3"
+            "models": ["grok-4.7", "grok-4.3"],
+            "defaultModel": "grok-4.7"
         }),
     ]
 }
